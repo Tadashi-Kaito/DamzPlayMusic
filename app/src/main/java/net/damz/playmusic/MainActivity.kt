@@ -267,11 +267,11 @@ class MainActivity : ComponentActivity() {
             setPadding(10); setBackgroundColor(panel)
             setOnClickListener { showPlayer(video.id, video.title) }
         }
-        val text = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-        text.addView(TextView(this).apply { this.text = video.title; textSize = 14f; setTextColor(white); maxLines = 2 })
-        text.addView(TextView(this).apply { this.text = video.channel; textSize = 12f; setTextColor(muted) })
+        val infoColumn = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        infoColumn.addView(TextView(this).apply { text = video.title; textSize = 14f; setTextColor(white); maxLines = 2 })
+        infoColumn.addView(TextView(this).apply { text = video.channel; textSize = 12f; setTextColor(muted) })
         row.addView(TextView(this).apply { text = "▶"; textSize = 25f; setTextColor(purple); gravity = Gravity.CENTER }, LinearLayout.LayoutParams(54, 58))
-        row.addView(text, LinearLayout.LayoutParams(0, -2, 1f))
+        row.addView(infoColumn, LinearLayout.LayoutParams(0, -2, 1f))
         row.addView(TextView(this).apply { text = "VIDEO"; textSize = 10f; setTextColor(purple) })
         return row
     }
