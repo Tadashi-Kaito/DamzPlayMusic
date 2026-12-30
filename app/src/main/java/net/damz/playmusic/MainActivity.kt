@@ -9,6 +9,7 @@ import android.view.ViewGroup
 import android.widget.Button
 import android.widget.EditText
 import android.widget.LinearLayout
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.ComponentActivity
@@ -33,6 +34,11 @@ class MainActivity : ComponentActivity() {
             orientation = LinearLayout.VERTICAL
             setPadding(24)
             setBackgroundColor(0xFF101116.toInt())
+        }
+        val logo = ImageView(this).apply {
+            setImageResource(R.drawable.ic_damz_music)
+            scaleType = ImageView.ScaleType.FIT_CENTER
+            contentDescription = "Damz Music logo"
         }
         val title = TextView(this).apply {
             text = "DAMZ MUSIC"
@@ -93,6 +99,7 @@ class MainActivity : ComponentActivity() {
             }
         }
         controls.addView(play)
+        root.addView(logo, LinearLayout.LayoutParams(120, 120).apply { gravity = Gravity.CENTER; topMargin = 12 })
         listOf(title, subtitle, search, searchButton, musicButton, localButton, status, controls).forEach {
             root.addView(it, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
                 topMargin = 14
