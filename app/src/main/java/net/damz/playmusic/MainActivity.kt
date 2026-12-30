@@ -12,7 +12,7 @@ import android.webkit.WebViewClient
 import android.widget.*
 import androidx.activity.ComponentActivity
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.appcompat.app.AlertDialog
+import android.app.AlertDialog
 import androidx.core.view.setPadding
 import androidx.media3.common.MediaItem
 import androidx.media3.exoplayer.ExoPlayer
